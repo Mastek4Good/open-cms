@@ -16,6 +16,7 @@ from flask_login import current_user, login_required
 
 from app.models.case import (
     ETHNICITY_CHOICES,
+    GENDER_CHOICES,
     ConsentStatus,
     Project,
     RiskRating,
@@ -60,6 +61,7 @@ def _case_form_options():
     return {
         "projects": Project.LABELS,
         "ethnicities": ETHNICITY_CHOICES,
+        "genders": GENDER_CHOICES,
         "consent_options": ConsentStatus.LABELS,
         "risk_options": RiskRating.LABELS,
         "key_workers": case_service.get_key_worker_choices(),
