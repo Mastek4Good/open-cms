@@ -185,6 +185,10 @@ Use each document for its purpose:
   contributor, and a genuine trade-off was made. Routine conventions belong
   in this guide rather than a new ADR.
 
+Update the [primitives catalogue](primitives.yaml) in the same PR when you add
+or reshape a reusable component, move one of its code paths, or change which
+ADRs govern it.
+
 Use the next available ADR number in `docs/adrs/`, and keep the record concise:
 context, decision, reason and material consequences. Make proposed versus accepted
 status explicit; a draft or an agent's recommendation is not an accepted decision.

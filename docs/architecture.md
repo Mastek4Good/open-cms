@@ -55,6 +55,9 @@ graph TB
 
 ## Application Structure
 
+Use the [primitives catalogue](../primitives.yaml) to find reusable components,
+their code paths and the decisions that govern them before changing the application.
+
 ```mermaid
 graph LR
     subgraph MVC["Flask MVC"]
@@ -632,8 +635,10 @@ Detailed rationale for significant decisions is documented in `/docs/adrs/`:
 - [ADR-011: Repository and Deployment Continuity](adrs/011-repository-and-deployment-continuity.md) — historical source constraint, superseded for development by ADR-012
 - [ADR-012: Development Migration](adrs/012-development-migration.md) — accepted development cutover and temporary delivery gap
 - [ADR-013: Pull Request Merge Enforcement](adrs/013-pull-request-merge-enforcement.md) — proposed GitHub checks and human approval for `main`
-
 - [ADR-014: Browser Storage and Offline Capture](adrs/014-browser-storage-and-offline-capture.md) — private server drafts, explicit submission and unsaved-change warnings
+- [ADR-015: Hosting and Operational Ownership](adrs/015-hosting-and-operational-ownership.md) — charity-owned AWS accounts operated by Mastek
+- [ADR-016: Erasure Across Audit History and Backups](adrs/016-erasure-across-audit-history-and-backups.md) — independent erasure decisions and restore verification
+- [ADR-017: Reporting Definitions and Historical Consistency](adrs/017-reporting-definitions-and-historical-consistency.md) — preserving figures the charity has issued
 
 ## Future Considerations
 
