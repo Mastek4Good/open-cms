@@ -1,0 +1,47 @@
+# Paths are relative to the repository root. Use adrs: [] if no ADR applies.
+primitives:
+  case-visibility:
+    description: Access to case records and case lists for signed-in workers.
+    paths:
+      - app/views/cases.py
+      - app/services/case_service.py
+      - app/repositories/case_repository.py
+    adrs:
+      - docs/adrs/007-team-wide-case-visibility.md
+      - docs/adrs/008-security-controls-for-production.md
+
+  case-history-and-erasure:
+    description: Recording case changes and access, and permanently erasing case records.
+    paths:
+      - app/services/audit_service.py
+      - app/services/access_log_service.py
+      - app/services/retention_service.py
+    adrs:
+      - docs/adrs/002-audit-trail.md
+      - docs/adrs/008-security-controls-for-production.md
+      - docs/adrs/016-erasure-across-audit-history-and-backups.md
+
+  schema-migrations:
+    description: Applying schema changes to existing SQLite databases at startup.
+    paths:
+      - app/migrations.py
+    adrs:
+      - docs/adrs/006-lightweight-migrations.md
+
+  voice-note-transcription:
+    description: Turning voice recordings into editable notes through the private transcription service.
+    paths:
+      - app/services/transcription_client.py
+      - app/services/case_service.py
+      - app/views/cases.py
+    adrs:
+      - docs/adrs/005-voice-notes-on-existing-cases.md
+
+  reports-and-exports:
+    description: Summarising casework on the Reports screen and exporting it as CSV.
+    paths:
+      - app/services/case_service.py
+      - app/views/cases.py
+    adrs:
+      - docs/adrs/008-security-controls-for-production.md
+      - docs/adrs/017-reporting-definitions-and-historical-consistency.md
