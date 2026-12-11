@@ -17,6 +17,7 @@ from flask_login import current_user, login_required
 from app.models.case import (
     ETHNICITY_CHOICES,
     ConsentStatus,
+    CurrentSituation,
     Project,
     RiskRating,
 )
@@ -63,6 +64,7 @@ def _case_form_options():
         "consent_options": ConsentStatus.LABELS,
         "risk_options": RiskRating.LABELS,
         "key_workers": case_service.get_key_worker_choices(),
+        "situation_options": CurrentSituation.LABELS,
     }
 
 
@@ -744,7 +746,7 @@ def reports_export():
             "tags",
             "outcome",
             "risk_rating",
-            "current_situation",
+            "current_housing_situation",
         ]
     )
 
