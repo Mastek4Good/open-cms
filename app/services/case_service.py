@@ -16,7 +16,12 @@ from app.models.case import (
     RiskRating,
 )
 from app.models.case_attachment import AttachmentKind, CaseAttachment
-from app.models.case_interaction import CaseInteraction, InteractionTag, InteractionTagType
+from app.models.case_interaction import (
+    ALL_TAG_CHOICES,
+    ALL_TAG_LABELS,
+    CaseInteraction,
+    InteractionTag,
+)
 from app.models.case_note import CaseNote, NoteSource
 from app.models.follow_up_task import FollowUpStatus, FollowUpTask
 from app.models.user import User
@@ -412,7 +417,7 @@ class CaseService:
             return None, NOTE_TOO_LONG_ERROR
 
         tag_types = tag_types or []
-        valid_tags = [t for t in tag_types if t in InteractionTagType.CHOICES]
+        valid_tags = [t for t in tag_types if t in ALL_TAG_CHOICES]
         clean_note = sanitize_html(note_content or "")
 
         if not valid_tags and not self._has_meaningful_content(clean_note) and not outcome:
@@ -435,7 +440,7 @@ class CaseService:
                 InteractionTag(
                     interaction_id=interaction.id,
                     tag_type=tag_type,
-                    label=InteractionTagType.LABELS[tag_type],
+                    label=ALL_TAG_LABELS[tag_type],
                 )
             )
 
