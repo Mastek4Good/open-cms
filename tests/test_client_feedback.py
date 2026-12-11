@@ -32,7 +32,7 @@ def test_landing_page_headline_is_outreach_case_management(client):
 # --- home screen -----------------------------------------------------------
 
 
-def test_home_screen_shows_summary_boxes_and_follow_up_feed_but_no_case_list(client):
+def test_home_screen_shows_my_cases_summary_and_follow_up_feed(client):
     register(client, "worker@example.org")
     post_new_case(client, full_name="Listed Person")
     case = Case.query.one()
@@ -44,16 +44,17 @@ def test_home_screen_shows_summary_boxes_and_follow_up_feed_but_no_case_list(cli
 
     page = client.get("/dashboard").get_data(as_text=True)
 
-    assert "Active cases" in page
+    assert "All active cases" in page
+    assert "My cases" in page
     assert "Follow-up actions" in page
     assert "Cases to review" in page
     assert "Upcoming follow-ups" in page
     assert "Ring the GP" in page
     assert 'name="q"' in page
     assert "New Case" in page
-    # The full case list has moved to its own page; only the feed names a case.
+    # Assigned cases show in My cases and in the follow-up feed.
     assert "risk: green" not in page
-    assert page.count("Listed Person") == 1
+    assert page.count("Listed Person") == 2
 
 
 def test_search_results_appear_on_the_home_screen(client):

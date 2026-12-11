@@ -54,7 +54,7 @@ optional for workers and required for admins.
 3. Search by name, case ID, phone, date of birth, location or description.
 4. Select the case you need.
 
-`Home` also has three boxes: `Active cases` (everyone on the books), `Follow-up actions` (open actions across all cases) and `Cases to review` (cases with a voice-note transcript nobody has checked yet). Select a box to see its list. The upcoming follow-ups feed sits underneath.
+`Home` lists your assigned active cases under `My cases`. Select a name, or the case ID when no name is recorded, to open it. `All active cases` opens the team-wide list. `Follow-up actions` shows open actions across all cases, and `Cases to review` shows cases with an unchecked voice-note transcript. The upcoming follow-ups feed sits underneath.
 
 Case lists show the project, key worker and risk rating.
 
