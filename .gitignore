@@ -222,6 +222,7 @@ __marimo__/
 .kiro
 .notes
 .vscode
+.idea
 
 # Python
 __pycache__/

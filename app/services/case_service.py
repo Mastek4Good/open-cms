@@ -407,6 +407,7 @@ class CaseService:
         location_w3w: str | None = None,
         location_lat: float | None = None,
         location_lng: float | None = None,
+        draft: bool = False,
     ) -> tuple[CaseInteraction | None, str | None]:
         if self.note_too_long(note_content):
             return None, NOTE_TOO_LONG_ERROR
@@ -426,6 +427,7 @@ class CaseService:
             location_w3w=(location_w3w or "").strip() or None,
             location_lat=location_lat,
             location_lng=location_lng,
+            draft=draft,
         )
         db.session.add(interaction)
         db.session.flush()
@@ -455,6 +457,18 @@ class CaseService:
             .order_by(CaseInteraction.occurred_at.desc())
             .all()
         )
+
+    def edit_interaction_note(
+        self,
+        case_id: int,
+        interaction_id: int,
+        note_content: str,
+        outcome: str,
+    ) -> None:
+        CaseInteraction.query.filter_by(case_id=case_id, id=interaction_id).update(
+            {"note_content": note_content, "outcome": outcome}
+        )
+        db.session.commit()
 
     def add_follow_up_task(
         self,
