@@ -5,6 +5,7 @@ from app.models.case_action import CaseAction
 from app.models.case_attachment import CaseAttachment
 from app.models.case_interaction import CaseInteraction, InteractionTag
 from app.models.case_note import CaseNote
+from app.models.case_situation_history import CaseSituationHistory
 from app.models.erasure_log import ErasureLog
 from app.models.follow_up_task import FollowUpTask
 from app.models.invite_code import InviteCode
@@ -20,6 +21,7 @@ __all__ = [
     "CaseAttachment",
     "CaseInteraction",
     "CaseNote",
+    "CaseSituationHistory",
     "ErasureLog",
     "FollowUpTask",
     "InteractionTag",
