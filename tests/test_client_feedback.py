@@ -8,7 +8,7 @@ import pytest
 from conftest import csrf_token, register
 
 from app.extensions import db
-from app.models.case import Case
+from app.models.case import Case, Project
 from app.models.case_attachment import CaseAttachment
 from app.models.case_note import CaseNote
 from app.models.user import User
@@ -462,6 +462,12 @@ def test_a_case_cannot_be_changed_to_old_settled(client):
 
     assert response.status_code == 400
     assert case.project == "core"
+
+
+@pytest.mark.parametrize("project", Project.LABELS)
+def test_project_values_fit_in_the_database(project):
+    """Check each saved value fits its column, because SQLite doesn't enforce the limit."""
+    assert len(project) <= Case.project.type.length
 
 
 def test_consent_image_can_be_uploaded_on_an_existing_case(client):
