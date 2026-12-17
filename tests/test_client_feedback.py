@@ -34,6 +34,13 @@ def case_with_project(client, project: str) -> Case:
     return case
 
 
+SETTLED_LABELS = [
+    ("settled", "Settled (old)"),
+    ("settled-hotels", "Settled – Hotels"),
+    ("settled-temp", "Settled – Temp accommodation"),
+]
+
+
 # --- naming ----------------------------------------------------------------
 
 
@@ -348,6 +355,19 @@ def test_legacy_unknown_values_render_without_being_offered(client):
     risk = page.split('name="risk_rating"')[1].split("</select>")[0]
     assert 'value="unknown"' not in consent
     assert 'value="unknown"' not in risk
+
+
+@pytest.mark.parametrize(("project", "label"), SETTLED_LABELS)
+def test_case_page_shows_the_project_name(client, project, label):
+    """Open a case and check the badge at the top shows the project's full name."""
+    register(client, "worker@example.org")
+    case = case_with_project(client, project)
+
+    page = client.get(f"/cases/{case.id}").get_data(as_text=True)
+
+    # Only look above the first form, so the project dropdown can't match.
+    heading = page.split('id="identity-form"')[0]
+    assert label in heading
 
 
 # TODO(#11): add a test for old cases saved as "settled":
