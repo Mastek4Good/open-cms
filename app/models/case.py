@@ -13,6 +13,12 @@ class CaseCategory:
 
 
 class Project:
+    """Projects a case can belong to.
+
+    CHOICES are the projects people can pick. LABELS are the names people see,
+    including "Settled (old)" for cases saved before it was split in two.
+    """
+
     CORE = "core"
     SETTLED = "settled"
     EU = "eu"
@@ -101,8 +107,7 @@ class Case(db.Model):
         default=CaseCategory.NON_CASELOAD,
     )
 
-    # TODO(#11): update the project names in the comment below
-    # The project the person is supported under (Core, Settled or EU).
+    # The project the person is supported under, from Project above.
     project = db.Column(db.String(20), nullable=True)
 
     # National Insurance number (optional; required only when a case is moved
