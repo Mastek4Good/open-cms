@@ -58,6 +58,7 @@ def _record_access(action, case_id=None, resource=None):
 def _case_form_options():
     """Choice lists shared by the create form and the case detail page."""
     return {
+        # TODO(#11): map each value in CHOICES to its label here, and send all labels as "project_labels"
         "projects": Project.LABELS,
         "ethnicities": ETHNICITY_CHOICES,
         "consent_options": ConsentStatus.LABELS,
