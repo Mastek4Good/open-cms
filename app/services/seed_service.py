@@ -369,6 +369,7 @@ DEMO_CASE_DEFINITIONS = [
         "physical_description": "Meets at temporary accommodation reception.",
         "location_w3w": "reception.temp.demo",
         "category": "client",
+        # TODO(#11): change to "settled-temp"
         "project": "settled",
         "ethnicity": "White",
         "location_address": "Unit 2, Demo Lodge, Canal Street",
