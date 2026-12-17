@@ -46,6 +46,8 @@ SETTLED_LABELS = [
     ("settled-temp", "Settled – Temp accommodation"),
 ]
 
+CURRENT_PROJECTS = ["Core", "Settled – Hotels", "Settled – Temp accommodation", "EU"]
+
 
 # --- naming ----------------------------------------------------------------
 
@@ -153,6 +155,15 @@ def test_create_form_offers_the_new_fields(client):
     assert ">Settled – Temp accommodation<" in projects
     assert 'value="settled"' not in projects
     assert "Case status" not in page
+
+
+def test_create_form_offers_only_the_current_projects(client):
+    """Open the new case form and check it offers the 4 current projects and nothing else."""
+    register(client, "worker@example.org")
+
+    page = client.get("/cases/new").get_data(as_text=True)
+
+    assert project_options(page) == CURRENT_PROJECTS
 
 
 def test_consent_and_risk_no_longer_offer_unknown(client):
