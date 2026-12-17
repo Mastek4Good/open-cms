@@ -322,6 +322,12 @@ def test_legacy_unknown_values_render_without_being_offered(client):
     assert 'value="unknown"' not in risk
 
 
+# TODO(#11): add a test for old cases saved as "settled":
+# - the case page and lists show "Settled (old)"
+# - changing the key worker keeps the project
+# - a new case can't be saved as "settled"
+
+
 def test_consent_image_can_be_uploaded_on_an_existing_case(client):
     register(client, "worker@example.org")
     post_new_case(client)
