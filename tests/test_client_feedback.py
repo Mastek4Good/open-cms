@@ -453,6 +453,17 @@ def test_a_case_cannot_be_created_as_old_settled(client):
     assert Case.query.count() == 0
 
 
+def test_a_case_cannot_be_changed_to_old_settled(client):
+    """Try to change a Core case to the old project and check it is refused."""
+    register(client, "worker@example.org")
+    case = case_with_project(client, "core")
+
+    response = edit_case(client, case, project="settled")
+
+    assert response.status_code == 400
+    assert case.project == "core"
+
+
 def test_consent_image_can_be_uploaded_on_an_existing_case(client):
     register(client, "worker@example.org")
     post_new_case(client)
