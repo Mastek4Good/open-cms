@@ -3,6 +3,7 @@ details, consent and risk options, addresses and follow-ups."""
 
 import io
 
+import pytest
 from conftest import csrf_token, register
 
 from app.extensions import db
@@ -185,6 +186,15 @@ def test_key_worker_can_be_chosen_from_the_list(client):
     post_new_case(client, key_worker_id=str(other.id))
 
     assert Case.query.one().assigned_user_id == other.id
+
+
+@pytest.mark.parametrize("project", ["settled-hotels", "settled-temp"])
+def test_a_case_can_be_created_with_each_settled_project(client, project):
+    register(client, "worker@example.org")
+
+    post_new_case(client, project=project)
+
+    assert Case.query.one().project == project
 
 
 def test_invalid_project_and_unknown_choices_are_rejected(client):
