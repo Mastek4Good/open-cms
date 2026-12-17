@@ -14,11 +14,10 @@ class CaseCategory:
 
 class Project:
     CORE = "core"
-    # (TODO 2026-12-03 sarah: split settled into settled - hotels, settled - temp accomodation)
-    # Change settled to 'old'
     SETTLED = "settled"
     EU = "eu"
     SETTLED_HOTELS = "settled-hotels"
+    # TODO(#11): change the value to "settled-temp" (20 character limit)
     SETTLED_TEMP = "settled-temp-accomodation"
 
     # Update settled
