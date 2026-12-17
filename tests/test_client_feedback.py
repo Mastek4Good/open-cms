@@ -264,8 +264,7 @@ def test_personal_details_can_be_updated_after_creation(client):
             "ethnicity": "Other ethnic group",
             "ni_number": "ab 12 34 56 c",
             "location_address": "Flat 2, Park Road",
-            # TODO(#11): use "settled-hotels" here and in the check below
-            "project": "settled",
+            "project": "settled-hotels",
         },
         headers={"X-CSRFToken": token},
     )
@@ -275,7 +274,7 @@ def test_personal_details_can_be_updated_after_creation(client):
     assert case.ethnicity == "Other ethnic group"
     assert case.ni_number == "AB 12 34 56 C"
     assert case.location_address == "Flat 2, Park Road"
-    assert case.project == "settled"
+    assert case.project == "settled-hotels"
 
 
 def test_key_worker_can_be_reallocated_and_is_audited(client):
