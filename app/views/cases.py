@@ -58,6 +58,7 @@ def _record_access(action, case_id=None, resource=None):
 def _case_form_options():
     """Choice lists shared by the create form and the case detail page."""
     return {
+        # TODO(#11): map each value in CHOICES to its label here, and send all labels as "project_labels"
         "projects": Project.LABELS,
         "ethnicities": ETHNICITY_CHOICES,
         "consent_options": ConsentStatus.LABELS,
@@ -95,6 +96,7 @@ def list_cases():
     follow_ups = case_service.get_upcoming_follow_ups()
     return render_template(
         "cases/list.html",
+        # TODO(#11): send all labels as "project_labels"
         query=query,
         results=results,
         active_count=len(case_service.get_cases_for_user(current_user.id)),
@@ -110,6 +112,7 @@ def active_cases():
     """Every active case."""
     return render_template(
         "cases/case_list.html",
+        # TODO(#11): send all labels as "project_labels"
         heading="Active cases",
         blurb="Everyone currently on the team's books.",
         cases=case_service.get_cases_for_user(current_user.id),
@@ -123,6 +126,7 @@ def review_cases():
     """Cases holding transcribed notes that still need a human check."""
     return render_template(
         "cases/case_list.html",
+        # TODO(#11): send all labels as "project_labels"
         heading="Cases to review",
         blurb="These cases have a voice-note transcript nobody has checked yet.",
         cases=case_service.get_cases_needing_review(),

@@ -13,12 +13,28 @@ class CaseCategory:
 
 
 class Project:
+    """Projects a case can belong to.
+
+    CHOICES are the projects people can pick. LABELS are the names people see,
+    including "Settled (old)" for cases saved before it was split in two.
+    """
+
     CORE = "core"
     SETTLED = "settled"
     EU = "eu"
+    SETTLED_HOTELS = "settled-hotels"
+    # Shortened because the project column only holds 20 characters.
+    SETTLED_TEMP = "settled-temp"
 
-    CHOICES = [CORE, SETTLED, EU]
-    LABELS = {CORE: "Core", SETTLED: "Settled", EU: "EU"}
+    # TODO(#11): offer only Core, Settled – Hotels, Settled – Temp accommodation and EU
+    CHOICES = [CORE, SETTLED, EU, SETTLED_HOTELS, SETTLED_TEMP]
+    LABELS = {
+        CORE: "Core",
+        SETTLED: "Settled (old)",
+        EU: "EU",
+        SETTLED_HOTELS: "Settled – Hotels",
+        SETTLED_TEMP: "Settled – Temp accommodation",
+    }
 
 
 class ConsentStatus:
@@ -91,7 +107,7 @@ class Case(db.Model):
         default=CaseCategory.NON_CASELOAD,
     )
 
-    # The project the person is supported under (Core, Settled or EU).
+    # The project the person is supported under, from Project above.
     project = db.Column(db.String(20), nullable=True)
 
     # National Insurance number (optional; required only when a case is moved

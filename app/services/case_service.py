@@ -255,6 +255,7 @@ class CaseService:
         The what3words location, identifier and created_at remain immutable.
         A field passed as None is left unchanged; an empty string clears it.
         """
+        # TODO(#11): skip the project check if it hasn't changed, so "Settled (old)" cases (saved as "settled") can be edited
         error = self._validate_choices(
             consent_status=consent_status or None,
             risk_rating=risk_rating or None,

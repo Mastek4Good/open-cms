@@ -88,3 +88,11 @@ def current_totp(email):
 
     user = User.query.filter_by(email=email).one()
     return pyotp.TOTP(user.totp_secret).now()
+
+
+def post_new_case(client, **overrides):
+    """Fill in and send the new case form."""
+    token = csrf_token(client, "/cases/new")
+    data = {"csrf_token": token, "full_name": "Jo Bloggs"}
+    data.update(overrides)
+    return client.post("/cases/new", data=data, follow_redirects=False)

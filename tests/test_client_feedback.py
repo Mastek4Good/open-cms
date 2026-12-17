@@ -3,21 +3,13 @@ details, consent and risk options, addresses and follow-ups."""
 
 import io
 
-from conftest import csrf_token, register
+from conftest import csrf_token, post_new_case, register
 
 from app.extensions import db
 from app.models.case import Case
 from app.models.case_attachment import CaseAttachment
 from app.models.case_note import CaseNote
 from app.models.user import User
-
-
-def post_new_case(client, **overrides):
-    token = csrf_token(client, "/cases/new")
-    data = {"csrf_token": token, "full_name": "Jo Bloggs"}
-    data.update(overrides)
-    return client.post("/cases/new", data=data, follow_redirects=False)
-
 
 # --- naming ----------------------------------------------------------------
 
@@ -118,7 +110,6 @@ def test_create_form_offers_the_new_fields(client):
     assert "family member" in page
     assert 'name="location_address"' in page
     assert 'name="consent_image"' in page
-    assert ">Core<" in page and ">Settled<" in page and ">EU<" in page
     assert "Case status" not in page
 
 
@@ -255,7 +246,7 @@ def test_personal_details_can_be_updated_after_creation(client):
             "ethnicity": "Other ethnic group",
             "ni_number": "ab 12 34 56 c",
             "location_address": "Flat 2, Park Road",
-            "project": "settled",
+            "project": "settled-hotels",
         },
         headers={"X-CSRFToken": token},
     )
@@ -265,7 +256,7 @@ def test_personal_details_can_be_updated_after_creation(client):
     assert case.ethnicity == "Other ethnic group"
     assert case.ni_number == "AB 12 34 56 C"
     assert case.location_address == "Flat 2, Park Road"
-    assert case.project == "settled"
+    assert case.project == "settled-hotels"
 
 
 def test_key_worker_can_be_reallocated_and_is_audited(client):

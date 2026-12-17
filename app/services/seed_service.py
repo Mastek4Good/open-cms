@@ -90,6 +90,7 @@ DEMO_CASE_DEFINITIONS = [
         "other_contact": "Prefers phone contact after 10:00.",
         "location_w3w": "cafe.support.demo",
         "category": "client",
+        # TODO(#11): change to "settled-temp"
         "project": "settled",
         "ethnicity": "Black, Black British, Caribbean or African",
         "location_address": "Flat 3, Demo House, Example Road",
@@ -227,6 +228,7 @@ DEMO_CASE_DEFINITIONS = [
         "physical_description": "Often meets near the library steps.",
         "location_w3w": "library.steps.demo",
         "category": "client",
+        # TODO(#11): change to "settled-hotels", and current_situation below to "hotel"
         "project": "settled",
         "ethnicity": "Mixed or multiple ethnic groups",
         "location_address": "Room 4, Demo Hostel, Station Road",
@@ -367,6 +369,7 @@ DEMO_CASE_DEFINITIONS = [
         "physical_description": "Meets at temporary accommodation reception.",
         "location_w3w": "reception.temp.demo",
         "category": "client",
+        # TODO(#11): change to "settled-temp"
         "project": "settled",
         "ethnicity": "White",
         "location_address": "Unit 2, Demo Lodge, Canal Street",
