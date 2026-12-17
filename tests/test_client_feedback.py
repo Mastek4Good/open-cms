@@ -123,8 +123,11 @@ def test_create_form_offers_the_new_fields(client):
     assert "family member" in page
     assert 'name="location_address"' in page
     assert 'name="consent_image"' in page
-    # TODO(#11): expect the 4 new options, and check "Settled (old)" isn't offered
-    assert ">Core<" in page and ">Settled<" in page and ">EU<" in page
+    projects = project_dropdown(page)
+    assert ">Core<" in projects and ">EU<" in projects
+    assert ">Settled – Hotels<" in projects
+    assert ">Settled – Temp accommodation<" in projects
+    assert 'value="settled"' not in projects
     assert "Case status" not in page
 
 
