@@ -20,7 +20,7 @@ class Project:
     # TODO(#11): change the value to "settled-temp" (20 character limit)
     SETTLED_TEMP = "settled-temp-accomodation"
 
-    # Update settled
+    # TODO(#11): offer only Core, Settled – Hotels, Settled – Temp accommodation and EU
     CHOICES = [CORE, SETTLED, EU, SETTLED_HOTELS, SETTLED_TEMP]
     # Update settled
     LABELS = {
