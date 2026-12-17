@@ -96,6 +96,7 @@ def list_cases():
     follow_ups = case_service.get_upcoming_follow_ups()
     return render_template(
         "cases/list.html",
+        # TODO(#11): send all labels as "project_labels"
         query=query,
         results=results,
         active_count=len(case_service.get_cases_for_user(current_user.id)),
