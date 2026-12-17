@@ -102,6 +102,7 @@ class Case(db.Model):
         default=CaseCategory.NON_CASELOAD,
     )
 
+    # TODO(#11): update the project names in the comment below
     # The project the person is supported under (Core, Settled or EU).
     project = db.Column(db.String(20), nullable=True)
 
