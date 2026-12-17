@@ -411,6 +411,16 @@ def test_lists_show_the_project_name(client, list_page, project, label):
     assert label in page
 
 
+def test_old_settled_case_has_its_project_selected(client):
+    """Open an old case and check "Settled (old)" is already selected in the dropdown."""
+    register(client, "worker@example.org")
+    case = case_with_project(client, "settled")
+
+    page = client.get(f"/cases/{case.id}").get_data(as_text=True)
+
+    assert '<option value="settled" selected>Settled (old)</option>' in project_dropdown(page)
+
+
 # TODO(#11): add a test for old cases saved as "settled":
 # - changing the key worker keeps the project
 # - a new case can't be saved as "settled"
