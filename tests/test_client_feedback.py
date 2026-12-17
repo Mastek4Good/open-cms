@@ -482,9 +482,19 @@ def test_consent_image_can_be_uploaded_on_an_existing_case(client):
     assert "form.jpg" in page
 
 
+@pytest.mark.parametrize(("project", "label"), SETTLED_LABELS)
+def test_reports_show_the_settled_project_names(client, project, label):
+    """Open the reports page and check it lists the case's project by its full name."""
+    register(client, "worker@example.org")
+    case_with_project(client, project)
+
+    page = client.get("/reports").get_data(as_text=True)
+
+    assert label in page
+
+
 def test_reports_count_by_project(client):
     register(client, "worker@example.org")
-    # TODO(#11): add a "settled-hotels" case and check reports show "Settled – Hotels"
     post_new_case(client, project="core")
 
     page = client.get("/reports").get_data(as_text=True)
