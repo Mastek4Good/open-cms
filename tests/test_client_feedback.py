@@ -368,6 +368,16 @@ def test_legacy_unknown_values_render_without_being_offered(client):
     assert 'value="unknown"' not in risk
 
 
+def test_case_page_offers_only_the_current_projects(client):
+    """Open a Core case and check it offers the 4 current projects and nothing else."""
+    register(client, "worker@example.org")
+    case = case_with_project(client, "core")
+
+    page = client.get(f"/cases/{case.id}").get_data(as_text=True)
+
+    assert project_options(page) == CURRENT_PROJECTS
+
+
 @pytest.mark.parametrize(("project", "label"), SETTLED_LABELS)
 def test_case_page_shows_the_project_name(client, project, label):
     """Open a case and check the badge at the top shows the project's full name."""
