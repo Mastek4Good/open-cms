@@ -124,6 +124,7 @@ def test_create_form_offers_the_new_fields(client):
     assert "family member" in page
     assert 'name="location_address"' in page
     assert 'name="consent_image"' in page
+    # The project dropdown offers the 4 current projects, but not the old "settled".
     projects = project_dropdown(page)
     assert ">Core<" in projects and ">EU<" in projects
     assert ">Settled – Hotels<" in projects
