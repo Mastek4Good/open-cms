@@ -15,6 +15,10 @@ information the app may hold.
    change in [docs/adrs](docs/adrs). Extend the existing Flask application and
    its layers. Discuss significant changes before implementing them, as described
    in [decision-making](CONTRIBUTING.md#decisions-and-documentation).
+4. Before adding or changing a reusable component, consult the
+   [primitives catalogue](primitives.yaml) to find existing code and read its
+   relevant ADRs. Reuse that code where it fits and follow the
+   [catalogue update rule](CONTRIBUTING.md#decisions-and-documentation).
 
 ## While working
 

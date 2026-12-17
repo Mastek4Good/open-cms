@@ -33,7 +33,9 @@ fork-based contributions. [PR #37](https://github.com/enkaypeter/quick-capture/p
 is the earlier overlapping proposal by arjan07; #44 credits it. Both proposals
 cover claims, early drafts, handovers, layered code, fictional data, phone-width
 checks and AI responsibility. One contributor guide now covers those requirements.
-This consolidation is preparation for review, not authority to close either PR.
+The original #37 commit is retained on `migration/source-pr-37`, with this
+provenance note as its reviewable change. Its guidance is consolidated above;
+author/reviewer agreement is still needed before superseding the source PR.
 
 Destination ADR-010 remains unchanged. Source ADR-010 is retained as
 [ADR-011](../adrs/011-repository-and-deployment-continuity.md), with provenance

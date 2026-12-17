@@ -1,6 +1,7 @@
 """Isolated local app and browser evidence; never use a deployed instance."""
 
 import json
+import re
 import shutil
 import subprocess
 import threading
@@ -154,9 +155,11 @@ def page(context, server_url, pytestconfig):
 def sign_in(page):
     def login():
         page.goto("/login")
+        submit = page.get_by_role("button", name=re.compile(r"^(Login|Sign in)$"))
+        expect(submit, "The sign-in form should show its submit button").to_be_visible()
         page.get_by_label("Email Address", exact=True).fill(WORKER_EMAIL)
         page.get_by_label("Password", exact=True).fill(WORKER_PASSWORD)
-        page.get_by_role("button", name="Login", exact=True).click()
+        submit.click()
         expect(page.get_by_role("heading", name="Home", exact=True)).to_be_visible()
 
     return login
