@@ -370,8 +370,19 @@ def test_case_page_shows_the_project_name(client, project, label):
     assert label in heading
 
 
+@pytest.mark.parametrize("list_page", ["/dashboard?q=Jo", "/cases", "/cases/review"])
+@pytest.mark.parametrize(("project", "label"), SETTLED_LABELS)
+def test_lists_show_the_project_name(client, list_page, project, label):
+    """Check search results, active cases and cases to review show the project's full name."""
+    register(client, "worker@example.org")
+    case_with_project(client, project)
+
+    page = client.get(list_page).get_data(as_text=True)
+
+    assert label in page
+
+
 # TODO(#11): add a test for old cases saved as "settled":
-# - the case page and lists show "Settled (old)"
 # - changing the key worker keeps the project
 # - a new case can't be saved as "settled"
 
