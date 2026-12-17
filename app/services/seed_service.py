@@ -90,6 +90,7 @@ DEMO_CASE_DEFINITIONS = [
         "other_contact": "Prefers phone contact after 10:00.",
         "location_w3w": "cafe.support.demo",
         "category": "client",
+        # TODO(#11): change to "settled-temp"
         "project": "settled",
         "ethnicity": "Black, Black British, Caribbean or African",
         "location_address": "Flat 3, Demo House, Example Road",
