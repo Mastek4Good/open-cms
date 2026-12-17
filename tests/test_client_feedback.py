@@ -2,6 +2,7 @@
 details, consent and risk options, addresses and follow-ups."""
 
 import io
+import re
 
 import pytest
 from conftest import csrf_token, register
@@ -23,6 +24,11 @@ def post_new_case(client, **overrides):
 def project_dropdown(page: str) -> str:
     """Return only the project dropdown from a page's HTML."""
     return page.split('name="project"')[1].split("</select>")[0]
+
+
+def project_options(page: str) -> list[str]:
+    """List the projects offered in the dropdown, leaving out the blank first option."""
+    return re.findall(r">([^<]+)</option>", project_dropdown(page))[1:]
 
 
 def case_with_project(client, project: str) -> Case:
