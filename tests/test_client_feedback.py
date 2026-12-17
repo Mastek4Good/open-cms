@@ -433,6 +433,17 @@ def test_old_settled_case_keeps_its_project_when_the_key_worker_changes(client):
     assert case.project == "settled"
 
 
+@pytest.mark.parametrize("new_project", ["settled-hotels", "settled-temp"])
+def test_old_settled_case_can_move_to_a_new_project(client, new_project):
+    """Change an old case to each new settled project and check it is saved."""
+    register(client, "worker@example.org")
+    case = case_with_project(client, "settled")
+
+    edit_case(client, case, project=new_project)
+
+    assert case.project == new_project
+
+
 # TODO(#11): add a test for old cases saved as "settled":
 # - a new case can't be saved as "settled"
 
