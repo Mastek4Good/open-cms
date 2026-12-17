@@ -444,8 +444,13 @@ def test_old_settled_case_can_move_to_a_new_project(client, new_project):
     assert case.project == new_project
 
 
-# TODO(#11): add a test for old cases saved as "settled":
-# - a new case can't be saved as "settled"
+def test_a_case_cannot_be_created_as_old_settled(client):
+    """Send the new case form with the old project and check no case is saved."""
+    register(client, "worker@example.org")
+
+    post_new_case(client, project="settled")
+
+    assert Case.query.count() == 0
 
 
 def test_consent_image_can_be_uploaded_on_an_existing_case(client):
