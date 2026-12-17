@@ -112,6 +112,7 @@ def active_cases():
     """Every active case."""
     return render_template(
         "cases/case_list.html",
+        # TODO(#11): send all labels as "project_labels"
         heading="Active cases",
         blurb="Everyone currently on the team's books.",
         cases=case_service.get_cases_for_user(current_user.id),
