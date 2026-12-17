@@ -190,6 +190,7 @@ def test_key_worker_can_be_chosen_from_the_list(client):
 
 @pytest.mark.parametrize("project", ["settled-hotels", "settled-temp"])
 def test_a_case_can_be_created_with_each_settled_project(client, project):
+    """Fill in the new case form with each new project and check the case is saved with it."""
     register(client, "worker@example.org")
 
     post_new_case(client, project=project)
