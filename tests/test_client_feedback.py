@@ -5,20 +5,13 @@ import io
 import re
 
 import pytest
-from conftest import csrf_token, register
+from conftest import csrf_token, post_new_case, register
 
 from app.extensions import db
 from app.models.case import Case, Project
 from app.models.case_attachment import CaseAttachment
 from app.models.case_note import CaseNote
 from app.models.user import User
-
-
-def post_new_case(client, **overrides):
-    token = csrf_token(client, "/cases/new")
-    data = {"csrf_token": token, "full_name": "Jo Bloggs"}
-    data.update(overrides)
-    return client.post("/cases/new", data=data, follow_redirects=False)
 
 
 def project_dropdown(page: str) -> str:
