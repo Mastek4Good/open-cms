@@ -256,6 +256,7 @@ def test_personal_details_can_be_updated_after_creation(client):
             "ethnicity": "Other ethnic group",
             "ni_number": "ab 12 34 56 c",
             "location_address": "Flat 2, Park Road",
+            # TODO(#11): use "settled-hotels" here and in the check below
             "project": "settled",
         },
         headers={"X-CSRFToken": token},
