@@ -421,8 +421,19 @@ def test_old_settled_case_has_its_project_selected(client):
     assert '<option value="settled" selected>Settled (old)</option>' in project_dropdown(page)
 
 
+def test_old_settled_case_keeps_its_project_when_the_key_worker_changes(client):
+    """Clear an old case's key worker and check it saves and the project stays the same."""
+    register(client, "worker@example.org")
+    case = case_with_project(client, "settled")
+
+    # The case page sends both fields, because they share a form.
+    response = edit_case(client, case, project="settled", key_worker_id="")
+
+    assert response.status_code == 200
+    assert case.project == "settled"
+
+
 # TODO(#11): add a test for old cases saved as "settled":
-# - changing the key worker keeps the project
 # - a new case can't be saved as "settled"
 
 
