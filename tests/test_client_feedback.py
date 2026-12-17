@@ -25,6 +25,15 @@ def project_dropdown(page: str) -> str:
     return page.split('name="project"')[1].split("</select>")[0]
 
 
+def case_with_project(client, project: str) -> Case:
+    """Create a case and set its project directly, as the forms won't accept the old "settled"."""
+    post_new_case(client, voice_transcript="spoke about housing")
+    case = Case.query.one()
+    case.project = project
+    db.session.commit()
+    return case
+
+
 # --- naming ----------------------------------------------------------------
 
 
