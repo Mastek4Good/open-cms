@@ -87,6 +87,7 @@
                 <label class="text-sm font-medium text-gray-700">Project
                     <select name="project" class="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 text-sm">
                         <option value="">Not set</option>
+                        {# TODO(#11): keep "Settled (old)" as an option if this case has it, or saving clears the project #}
                         {% for value, label in projects.items() %}
                         <option value="{{ value }}" {% if case.project == value %}selected{% endif %}>{{ label }}</option>
                         {% endfor %}
