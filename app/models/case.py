@@ -17,8 +17,8 @@ class Project:
     SETTLED = "settled"
     EU = "eu"
     SETTLED_HOTELS = "settled-hotels"
-    # TODO(#11): change the value to "settled-temp" (20 character limit)
-    SETTLED_TEMP = "settled-temp-accomodation"
+    # Shortened because the project column only holds 20 characters.
+    SETTLED_TEMP = "settled-temp"
 
     # TODO(#11): offer only Core, Settled – Hotels, Settled – Temp accommodation and EU
     CHOICES = [CORE, SETTLED, EU, SETTLED_HOTELS, SETTLED_TEMP]
