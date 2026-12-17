@@ -22,7 +22,7 @@ class Project:
 
     # TODO(#11): offer only Core, Settled – Hotels, Settled – Temp accommodation and EU
     CHOICES = [CORE, SETTLED, EU, SETTLED_HOTELS, SETTLED_TEMP]
-    # Update settled
+    # TODO(#11): fix the spelling, use "–" and rename "Settled" to "Settled (old)"
     LABELS = {
         CORE: "Core",
         SETTLED: "Settled",
