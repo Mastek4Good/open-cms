@@ -40,6 +40,14 @@ def case_with_project(client, project: str) -> Case:
     return case
 
 
+def edit_case(client, case: Case, **fields):
+    """Save changes to a case the way the case page does, then reload it."""
+    token = csrf_token(client, f"/cases/{case.id}")
+    response = client.post(f"/cases/{case.id}/edit", json=fields, headers={"X-CSRFToken": token})
+    db.session.refresh(case)
+    return response
+
+
 SETTLED_LABELS = [
     ("settled", "Settled (old)"),
     ("settled-hotels", "Settled – Hotels"),
