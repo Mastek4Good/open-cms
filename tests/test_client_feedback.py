@@ -19,6 +19,11 @@ def post_new_case(client, **overrides):
     return client.post("/cases/new", data=data, follow_redirects=False)
 
 
+def project_dropdown(page: str) -> str:
+    """Return only the project dropdown from a page's HTML."""
+    return page.split('name="project"')[1].split("</select>")[0]
+
+
 # --- naming ----------------------------------------------------------------
 
 
