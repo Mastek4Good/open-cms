@@ -348,6 +348,7 @@ def test_consent_image_can_be_uploaded_on_an_existing_case(client):
 
 def test_reports_count_by_project(client):
     register(client, "worker@example.org")
+    # TODO(#11): add a "settled-hotels" case and check reports show "Settled – Hotels"
     post_new_case(client, project="core")
 
     page = client.get("/reports").get_data(as_text=True)
