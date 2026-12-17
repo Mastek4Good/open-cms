@@ -22,13 +22,12 @@ class Project:
 
     # TODO(#11): offer only Core, Settled – Hotels, Settled – Temp accommodation and EU
     CHOICES = [CORE, SETTLED, EU, SETTLED_HOTELS, SETTLED_TEMP]
-    # TODO(#11): use "–" and rename "Settled" to "Settled (old)"
     LABELS = {
         CORE: "Core",
-        SETTLED: "Settled",
+        SETTLED: "Settled (old)",
         EU: "EU",
-        SETTLED_HOTELS: "Settled - Hotels",
-        SETTLED_TEMP: "Settled - Temp accommodation",
+        SETTLED_HOTELS: "Settled – Hotels",
+        SETTLED_TEMP: "Settled – Temp accommodation",
     }
 
 
