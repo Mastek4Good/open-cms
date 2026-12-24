@@ -9,28 +9,28 @@ dependencies = [
     "flask-sqlalchemy==3.1.1",
     "flask-login==0.6.3",
     "werkzeug==3.1.9",
-    "sqlalchemy==2.1.9",
+    "sqlalchemy==2.1.10",
     "gunicorn==27.0.1",
     "requests==2.34.2",
     "bleach==6.4.0",
     "cryptography==51.0.1",
-    "pyotp==2.12.4",
-    "qrcode==8.2",
+    "pyotp==2.12.5",
+    "qrcode==8.3.1",
     # Timezone data for zoneinfo; slim images ship without it.
     "tzdata==2026.6",
 ]
 
 [dependency-groups]
 browser = [
-    "playwright==1.65.3",
+    "playwright==1.66.1",
     "pytest-playwright==0.10.0",
 ]
 dev = [
     "pytest==9.2.0",
-    "ruff==0.17.6",
+    "ruff==0.17.8",
     "pre-commit==4.7.0",
     "pip-audit==2.10.1",
-    "pyyaml==6.0.4",
+    "pyyaml==6.0.5",
 ]
 
 [tool.uv]
